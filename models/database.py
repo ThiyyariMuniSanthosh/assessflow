@@ -17,8 +17,17 @@ class HybridRow(dict):
         return super().__getitem__(key)
 
 
-def _dict_row(cursor, values):
-    return HybridRow((column.name, value.strftime("%Y-%m-%d %H:%M:%S") if isinstance(value, datetime) else value) for column, value in zip(cursor.description, values))
+def _dict_row(cursor):
+    """Build mapping rows using psycopg 3's row-factory contract."""
+    column_names = [column.name for column in cursor.description]
+
+    def make_row(values):
+        return HybridRow(
+            (name, value.strftime("%Y-%m-%d %H:%M:%S") if isinstance(value, datetime) else value)
+            for name, value in zip(column_names, values)
+        )
+
+    return make_row
 
 
 class PostgresConnection:
