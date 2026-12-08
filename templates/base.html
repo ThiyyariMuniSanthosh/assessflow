@@ -29,7 +29,7 @@
         {% endif %}
       </nav>
       <div class="sidebar-bottom">
-        <div class="sidebar-note"><span class="status-dot"></span><span>Local workspace<br><small>Private to this device</small></span></div>
+        <div class="sidebar-note"><span class="status-dot"></span><span>Campus workspace<br><small>Hosted application</small></span></div>
         <a class="nav-item" href="{{ url_for('health.status') }}"><span class="nav-icon">⌁</span>System health</a>
         {% if current_user %}<form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="nav-item nav-button" type="submit"><span class="nav-icon">↪</span>Sign out</button></form>{% else %}<a class="nav-item" href="{{ url_for('auth.register') }}"><span class="nav-icon">＋</span>Student registration</a>{% endif %}
       </div>
