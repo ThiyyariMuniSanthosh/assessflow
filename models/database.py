@@ -19,6 +19,8 @@ class HybridRow(dict):
 
 def _dict_row(cursor):
     """Build mapping rows using psycopg 3's row-factory contract."""
+    if cursor.description is None:
+        return lambda values: values
     column_names = [column.name for column in cursor.description]
 
     def make_row(values):
