@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Administration — AssessFlow{% endblock %}
+{% block current_page %}Administration{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">ADMINISTRATION</p><h1>Institution overview</h1><p class="intro">Live counts from this AssessFlow workspace.</p></div></section>
+<section class="stat-grid">{% for label, value in [('Students', counts.students), ('Faculty', counts.faculty), ('Examinations', counts.examinations), ('Completed exams', counts.completed), ('Pending evaluation', counts.pending), ('Published results', counts.results)] %}<article class="stat-card"><span>{{ label }}</span><strong>{{ value }}</strong></article>{% endfor %}</section>
+<section class="status-strip"><div class="status-icon">✓</div><div><strong>Administrative access verified</strong><p>Portal access is enforced on the server for every protected request.</p></div></section>
+<div class="action-row admin-links"><a class="small-button" href="{{ url_for('admin.manage') }}">Manage accounts, subjects and grading</a><a class="secondary-button" href="{{ url_for('admin.audit_log') }}">View audit history</a></div>
+{% endblock %}
+

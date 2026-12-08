@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Sign in — AssessFlow{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-card"><p class="eyebrow">WELCOME BACK</p><h1>Sign in to AssessFlow</h1><p class="intro">Use your campus account to continue.</p>
+<form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="next" value="{{ next_url }}"><label>Email address<input name="email" type="email" autocomplete="username" required maxlength="254"></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="primary-button" type="submit">Sign in</button></form><p class="auth-foot">Students can <a href="{{ url_for('auth.register') }}">create an account</a>. Faculty and administrators receive accounts from their institution.</p></div></section>
+{% endblock %}
+

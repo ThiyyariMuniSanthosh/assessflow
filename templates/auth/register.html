@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Student registration — AssessFlow{% endblock %}
+{% block content %}
+<section class="auth-wrap"><div class="auth-card"><p class="eyebrow">STUDENT ACCOUNT</p><h1>Create your account</h1><p class="intro">Register with the details provided by your institution.</p>
+<form method="post" class="form-stack"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Full name<input name="full_name" autocomplete="name" required maxlength="120"></label><label>Campus email<input name="email" type="email" autocomplete="email" required maxlength="254"></label><label>Student identifier<input name="student_number" required maxlength="40"></label><label>Department <span class="optional">Optional</span><input name="department" maxlength="120"></label><label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" required><small>Use at least 12 characters.</small></label><button class="primary-button" type="submit">Create student account</button></form><p class="auth-foot">Already registered? <a href="{{ url_for('auth.login') }}">Sign in</a></p></div></section>
+{% endblock %}
+

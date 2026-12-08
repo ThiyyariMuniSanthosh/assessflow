@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Page not found — AssessFlow{% endblock %}
+{% block current_page %}Not found{% endblock %}
+{% block content %}
+<section class="not-found"><div class="not-found-code">404</div><p class="eyebrow">PAGE NOT FOUND</p><h1>This page isn't in your workspace.</h1><p>Check the address or return to your overview.</p><a class="button-link" href="{{ url_for('web.home') }}">Back to overview</a></section>
+{% endblock %}
+

@@ -140,7 +140,7 @@ After the first deploy, use the Render shell to run `python -m flask --app app p
 - Student self-registration does not verify campus email or student identifiers. Institutions should use controlled registration or add an email/invitation verification step before using real student records.
 - Password reset, email delivery, multi-factor authentication, account invitation tokens, and formal retention/consent controls are not implemented.
 - The PostgreSQL adapter and Render Blueprint are included, but this workspace has been tested against SQLite only. Validate against a provisioned PostgreSQL database before production use.
-- No live Render deployment or public GitHub repository has been created from this workspace. The starting folder did not contain Git metadata, so no earlier Git history was available to preserve.
+- No live Render deployment has been performed. The starting folder had no Git metadata or earlier history; the AssessFlow code is being added to the existing public repository's `main` branch.
 - A reusable question bank is faculty-scoped, and supports creating, copying, and removing questions. It does not yet support importing/exporting question-bank files or sharing banks between faculty.
 - This is an early operational release. Complete institutional security review, load testing, backup/restore rehearsal, accessibility review, and privacy review before handling real academic records.
 

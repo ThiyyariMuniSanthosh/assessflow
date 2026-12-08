@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Faculty workspace — AssessFlow{% endblock %}
+{% block current_page %}Faculty workspace{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">FACULTY PORTAL</p><h1>Examination workspace</h1><p class="intro">Create and manage your examinations.</p></div><div class="action-row"><a class="secondary-button" href="{{ url_for('exams.question_bank') }}">Question bank</a><a class="primary-button button-inline" href="{{ url_for('exams.create_exam') }}">Create examination</a></div></section>
+<section class="section-heading"><div><p class="eyebrow">YOUR EXAMS</p><h2>Examinations</h2></div></section>
+<div class="table-wrap"><table><thead><tr><th>Name</th><th>Subject</th><th>Status</th><th>Submissions</th><th>Class average</th><th>Pass rate</th><th></th></tr></thead><tbody>{% for exam in examinations %}<tr><td><strong>{{ exam.name }}</strong></td><td>{{ exam.subject_name or '—' }}</td><td><span class="status-tag">{{ exam.status }}</span></td><td>{{ exam.submission_count }}</td><td>{% if exam.class_average is not none %}{{ '%.1f'|format(exam.class_average) }}%{% else %}—{% endif %}</td><td>{{ '%.1f'|format(exam.pass_percentage) }}%</td><td><a href="{{ url_for('exams.manage_exam', exam_id=exam.id) }}">Manage</a></td></tr>{% else %}<tr><td colspan="7" class="table-empty">No examinations yet. Create one to begin.</td></tr>{% endfor %}</tbody></table></div>
+{% if question_stats %}<section class="section-heading"><div><p class="eyebrow">QUESTION PERFORMANCE</p><h2>Evaluation detail</h2></div></section><div class="table-wrap"><table><thead><tr><th>Examination</th><th>Question</th><th>Average marks</th><th>Responses</th></tr></thead><tbody>{% for item in question_stats %}<tr><td>{{ item.exam }}</td><td>{{ item.question }}</td><td>{% if item.average is not none %}{{ '%.1f'|format(item.average) }}{% else %}—{% endif %} / {{ item.possible / item.count if item.count else '—' }}</td><td>{{ item.count }}</td></tr>{% endfor %}</tbody></table></div>{% endif %}
+{% endblock %}
+
